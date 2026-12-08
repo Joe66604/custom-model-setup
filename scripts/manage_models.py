@@ -62,12 +62,13 @@ def load_config():
 
 def save_config(models):
     CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
-    timestamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
-    backup = CONFIG_PATH.with_name(f"models.json.bak-{timestamp}")
+    timestamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+    backup = None
     if CONFIG_PATH.exists():
+        backup = CONFIG_PATH.with_name(f"models.json.bak-{timestamp}")
         backup.write_bytes(CONFIG_PATH.read_bytes())
     CONFIG_PATH.write_text(json.dumps(models, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return str(backup)
+    return str(backup) if backup else None
 
 
 def slugify(name):
@@ -106,6 +107,7 @@ def candidate_urls(url):
 
 def test_endpoint(url, api_key, model_id, timeout):
     errors = []
+    raw = url.rstrip("/")
     for endpoint in candidate_urls(url):
         body = json.dumps(
             {
@@ -212,7 +214,7 @@ def cmd_add(args):
         "useCustomProtocol": args.custom_protocol,
     }
     apply_capabilities(model, args)
-    if args.reasoning and args.effort:
+    if args.effort:
         model["reasoning"] = {"supportedEfforts": [args.effort]}
     models.append(model)
     backup = save_config(models)
@@ -291,8 +293,8 @@ def cmd_remove(args):
 
 
 def cmd_test(args):
-    models = load_config()
     if args.id:
+        models = load_config()
         model = find_model(models, args.id)
         if not model:
             return fail(f"Model '{args.id}' not found in {CONFIG_PATH}")
