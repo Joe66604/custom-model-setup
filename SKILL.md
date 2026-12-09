@@ -1,9 +1,9 @@
 ---
-name: custom-model-setup-kite
+name: workbuddy-model-auto-setup
 description: Automate configuration of WorkBuddy custom models from a model name, API endpoint URL and API key. Use when the user asks to add, register, update, remove, list or test a custom / third-party OpenAI-compatible model in WorkBuddy, or says phrases like "配置自定义模型", "添加模型", "接入模型", "换个模型接口". Writes ~/.workbuddy/models.json with automatic backup and never echoes full API keys.
 version: 1.0.0
-display_name: 自定义模型配置
-display_name_en: Custom Model Setup
+display_name: WorkBuddy基础大模型自动化配置
+display_name_en: WorkBuddy Foundation Model Auto Setup
 description_zh: 通过模型名称、接口地址和 API Key 自动配置 WorkBuddy 自定义模型，支持添加、修改、删除、列出与连通性测试。写入前自动备份配置文件，输出中始终对 API Key 打码。
 description_en: Configure WorkBuddy custom models from a model name, API endpoint URL and API key. Supports add, update, remove, list and live connectivity tests, with automatic config backup and masked API key output.
 agent_created: true
